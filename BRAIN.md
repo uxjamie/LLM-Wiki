@@ -3,7 +3,7 @@ llm-wiki: rules
 brain: "{{BRAIN_NAME}}"
 owner: "{{OWNER}}"
 template: https://github.com/uxjamie/LLM-Wiki
-template_version: 0.2.13
+template_version: 0.2.14
 template_skipped: []
 skills: folder
 created: {{CREATED}}
@@ -65,6 +65,7 @@ You are the librarian of this knowledge base. You keep a persistent wiki (`wiki/
 ├── CLAUDE.md              ← Adapter for Claude. Tool mechanics only.
 ├── AGENTS.md              ← Adapter for other AI tools. Tool mechanics only.
 ├── README.md              ← Orientation for a person.
+├── GUIDE.md               ← How to think about, feed, and work with the brain. For a person.
 ├── CHANGELOG.md           ← Template versions, read by the template update workflow.
 ├── LICENSE
 ├── skills/                ← The brain's own skills: ingest, lint, courier.
@@ -227,6 +228,8 @@ Never present an inference as fact.
 **Asking the brain a question needs no skill.** Read `index.md`, pull the relevant pages and their linked neighbors, answer with citations, and honor the trust layer. If the answer is worth keeping, file it back as a page or a section and log it. Good synthesis should not die in chat history.
 
 **When the brain can't answer, say so.** Don't fill the gap from general knowledge and present it as the brain's. Say what the brain is missing, then log the question as `## [YYYY-MM-DD] query | Unanswered: <the question>`, with one line on what was missing. `lint` lists every question logged this way since the last health check. They show where the brain needs a source next. When a later source or {{OWNER_FIRST}} supplies the answer, file it so the next question finds it.
+
+**Questions about using the brain.** When {{OWNER_FIRST}} asks how to use the brain, what to feed it, or how to get more from it, read `GUIDE.md` and answer from it, fitted to this brain's purpose and what it already holds. If `GUIDE.md` is missing, answer from these rules.
 
 **Importing pages from another brain or tool.** Treat them as sources. Retag each page to this brain's domain list, rename it to this brain's prefixes and separator, and drop tags that came along from the old system. Imported tagging is the most common source of domain drift.
 

@@ -185,6 +185,7 @@ Then tell the person, briefly and in plain words (no file jargon):
 - how to ask questions: just ask
 - how to keep it healthy: if a health check is scheduled, how often it runs, that each one leaves a report and a note in open items for them to review, and that it fixes nothing without their yes. Otherwise, say "lint" every couple of weeks
 - if they chose Obsidian, the Obsidian steps from the README
+- that `GUIDE.md` in the folder explains how to think about the brain and what to feed it first, and that they can ask you about it any time
 - that "check for template updates" brings in later improvements to the template
 
 ---
@@ -217,6 +218,7 @@ Talk to your AI in plain words. These phrases work, and so do your own versions 
 - `raw/`: your originals. The AI never changes them.
 - `wiki/`: the pages the AI writes. Start with `wiki/index.md`, a list of every page.
 - `outputs/`: finished things, like reports and shareable copies.
+- `GUIDE.md`: how to think about your brain, what to feed it first, and prompts to copy.
 - `<RULES_FILE>`: the rules your AI follows. It reads them at the start of every session.
 
 ## Reading it in Obsidian

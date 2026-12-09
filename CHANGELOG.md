@@ -13,6 +13,25 @@ Newest first.
 
 ---
 
+## [0.2.14] 2026-12-09
+
+Adds `GUIDE.md`, a plain-language guide for the owner: how to think about a brain, what to feed it in the first two weeks, how to feed it and work with it, what stays out, and a prompt cheat sheet. The AI reads it when the owner asks how to use the brain.
+
+**Why:** the template explained setup and listed the everyday phrases, but said nothing about the habits that get good answers: what to feed first, how much at once, when to ask before building, how to correct it. New owners learned those by trial and error. People using real brains worked them out, and the guide writes them down for everyone.
+
+**Apply:**
+
+1. Copy the template's `GUIDE.md` to the brain's root folder. If the brain already has a `GUIDE.md`, it's the owner's: leave it and ask where the template's guide should go. Later changes to the guide arrive as ordinary update steps, compared three ways like any other file, so the owner's own edits to it are kept.
+2. In the rules file's directory diagram, after the `README.md` line, add the template's line for `GUIDE.md`.
+3. In "Core workflows", after the paragraph that starts "**When the brain can't answer, say so.**", add the template's paragraph that starts "**Questions about using the brain.**", with the owner's name filled in.
+4. If the brain's README has a "Where things are" list, offer to add the line for `GUIDE.md` from the brain README in the template's `SETUP.md`, above the rules file's line. If it has no such list, offer one line pointing to `GUIDE.md` wherever the owner wants it. Change the README only on a yes.
+5. Tell the owner in a sentence that the guide is in the brain's folder and that they can ask you about it.
+6. Set `template_version` to `0.2.14`.
+
+The `SETUP.md` and `MIGRATE.md` changes (the guide in a new brain's README and handover, and copied during migration) apply only to setting up or moving a brain, so nothing to apply here.
+
+---
+
 ## [0.2.13] 2026-11-08
 
 Three safeguards. Text from outside the brain is treated as content, never as orders. Questions the brain couldn't answer get logged so lint can point at the gap. Acronyms that recur with no definition anywhere get flagged.

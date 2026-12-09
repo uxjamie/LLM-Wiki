@@ -39,7 +39,7 @@ You need the template's files to copy from. Use whichever works:
 - **From GitHub:** each file is at `https://raw.githubusercontent.com/uxjamie/LLM-Wiki/main/<path>`, for example `.../main/BRAIN.md` or `.../main/skills/lint/tools/vault_check.py`. The full list is on the repository page.
 - **From a downloaded copy:** the owner gives you the folder path. Read from it. Never write into it.
 
-You will need: `BRAIN.md` (the rules template), `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md`, `skills/` (the three skills and `skills/lint/tools/`), `templates/`, `wiki/Vault Map.md`, `wiki/open-items.md`, `wiki/open-items-archive.md`, and, only if they apply, `wiki/queries.md`, `.obsidian/`, and `scripts/git-sync.sh`.
+You will need: `BRAIN.md` (the rules template), `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md`, `GUIDE.md`, `skills/` (the three skills and `skills/lint/tools/`), `templates/`, `wiki/Vault Map.md`, `wiki/open-items.md`, `wiki/open-items-archive.md`, and, only if they apply, `wiki/queries.md`, `.obsidian/`, and `scripts/git-sync.sh`.
 
 Skip `SETUP.md`. It's for brand-new brains.
 
@@ -142,8 +142,8 @@ Report at the end of each checkpoint and wait for a yes before the next.
    - **Folder:** copy only the template skills the brain lacks, and fill in the brain's name.
    - **Folder with an installed copy:** as with folder, then tell the owner the installed copy needs rebuilding and reinstalling now, because it still mentions the old folder names.
    - **Installed only:** write merged versions to `outputs/skill-updates/<name>/SKILL.md` for the owner to install.
-5. **Checker and scripts.** If the brain had its own health-check script, move it to `skills/lint/tools/extra_checks.py` first (and its tests to `test_extra_checks.py`), fix any old folder names inside it, and run it once to confirm it still works from its new place. Then copy `vault_check.py` and `test_vault_check.py` from the template's `skills/lint/tools/`. Apply any trimming the owner approved. Keep the brain's other scripts, and add the template's `scripts/git-sync.sh` only if the brain has no sync script and needs one. Copy the template's `CHANGELOG.md` to the brain's root.
-6. **README.** Leave the owner's README as it is, apart from the folder-name fixes in checkpoint A. Offer to add a short "Everyday use" section.
+5. **Checker and scripts.** If the brain had its own health-check script, move it to `skills/lint/tools/extra_checks.py` first (and its tests to `test_extra_checks.py`), fix any old folder names inside it, and run it once to confirm it still works from its new place. Then copy `vault_check.py` and `test_vault_check.py` from the template's `skills/lint/tools/`. Apply any trimming the owner approved. Keep the brain's other scripts, and add the template's `scripts/git-sync.sh` only if the brain has no sync script and needs one. Copy the template's `CHANGELOG.md` and `GUIDE.md` to the brain's root. If the brain already has a `GUIDE.md`, it's the owner's: leave it and ask where the template's guide should go.
+6. **README.** Leave the owner's README as it is, apart from the folder-name fixes in checkpoint A. Offer to add a short "Everyday use" section and a line pointing to `GUIDE.md`.
 
 ## Step 5. Check
 

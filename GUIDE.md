@@ -125,6 +125,10 @@ You talk to the brain in plain words. A few habits make the most difference.
 
 > "Make the launch timeline page shareable for the marketing team."
 
+**Back it up.** Your brain lives in one folder on your computer. Every week, or after a big change, say "back up". The AI copies the brain to the place you chose during setup and checks the copy holds every file. Earlier copies stay there too, so you can go back to an older one. If you haven't chosen a place, say "set up backups".
+
+> "Back up the brain."
+
 **Run a health check.** Every couple of weeks, or after about 20 new sources, ask for a lint. It reports broken links, outdated facts, gaps, and pages worth connecting, suggests fixes, and waits for your yes. Setup can schedule it to run on its own.
 
 > "Run a lint."
@@ -156,6 +160,7 @@ Copy these and fill in your own details.
 | Log your work | "Log this: [what you did and what came of it]." |
 | Prepare a review | "Draft my self-review from what I've logged." |
 | Share a page | "Make [page] shareable for [who will read it]." |
+| Keep a copy safe | "Back up the brain." |
 | Check its health | "Run a lint." |
 | Get help using it | "How should I feed you this week?" |
 | Get improvements | "Check for template updates." |

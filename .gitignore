@@ -8,6 +8,9 @@ Thumbs.db
 .obsidian/workspaces.json
 .trash/
 
+# Backup zips while they're made and checked. The backup skill removes them.
+outputs/_backups/*.zip
+
 # Python
 __pycache__/
 *.pyc

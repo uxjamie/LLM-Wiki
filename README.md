@@ -31,6 +31,7 @@ These are optional. Setup asks about each one.
 - **Obsidian**, a free app for reading and browsing the brain, with clickable links and a map of how pages connect.
 - **Python 3**, for a built-in health check. Without it, the AI does the same checks by reading.
 - **git**, a tool that keeps a history of every change so you can go back. If you don't know it, skip it. The brain keeps its own log of changes either way.
+- **Somewhere to keep backups,** such as Google Drive, OneDrive or Dropbox connected to your AI tool, or a folder on your computer that one of them keeps in sync.
 
 ## Get started
 
@@ -64,6 +65,7 @@ You talk to your AI in plain words. These phrases work, and so do your own versi
 | Any question | The AI looks through your pages and answers, pointing to where each answer came from. A good answer gets saved as a page. |
 | "lint" or "health check" | The AI checks the brain for broken links, outdated facts, and gaps, points out pages that should be connected, then suggests fixes and waits for your yes. Every couple of weeks is plenty. Setup can schedule it to run on its own; you still approve every fix. |
 | "share this" | The AI makes a clean copy of a page for someone who doesn't have your brain, with private details removed. |
+| "back up" | The AI copies your brain somewhere off your computer and checks the copy is complete before it says it's done. Setup asks where copies go. Every week, or after a big change, is a good habit. |
 | "check for template updates" | The AI looks here for improvements to this template and offers to add them to your brain. It backs up what it will touch first, asks about anything you've changed yourself, and remembers what you turn down. |
 
 ## What's in the folder
@@ -73,7 +75,7 @@ You talk to your AI in plain words. These phrases work, and so do your own versi
 | `raw/` | Your originals: the files and notes you add. The AI reads them and never changes them. |
 | `wiki/` | The pages the AI writes, plus a few it keeps for itself (more below). |
 | `outputs/` | Finished things the AI makes for you, like a report or a shareable copy of a page. |
-| `skills/` | Step-by-step instructions the AI follows for adding items, health checks, and sharing. |
+| `skills/` | Step-by-step instructions the AI follows for adding items, health checks, sharing, and backups. |
 | `templates/` | Starting shapes for common pages: a person, a meeting, a project, an idea, a summary of an article. |
 | `BRAIN.md` | The rules for your brain. Setup renames it after your brain, for example `ATLAS.md`. |
 | `CLAUDE.md`, `AGENTS.md` | Short notes AI tools read when they start. They point to the rules and list when to use each skill. `CLAUDE.md` is for Claude, `AGENTS.md` for other tools. |
@@ -116,10 +118,11 @@ These parts of the template are his idea, used as he describes them:
 | Page templates | New | Starting shapes for common pages (a person, a meeting, a project, an idea, a summary of an article), so similar pages look alike and nothing important gets left out. |
 | A map of the brain | New | A guide to how the brain is organized and where each new page goes: one naming pattern for every kind of page, and groups that sort pages by what kind they are. |
 | Page details | Expanded | Karpathy's idea file suggests the AI could add details like tags and dates to the top of each page. Here every page carries the same set of details, each with a defined meaning: what kind of page it is, how finished it is, who it can be shared with, the people and project it involves, and how many sources back it. |
-| Step-by-step skills | Expanded | Karpathy's idea file describes the three everyday jobs. Here each one is written out as instructions the AI follows the same way every time, plus a fourth job: making a clean, shareable copy of a page for someone else. |
+| Step-by-step skills | Expanded | Karpathy's idea file describes the three everyday jobs. Here each one is written out as instructions the AI follows the same way every time, plus two more jobs: making a clean, shareable copy of a page for someone else, and backing up the brain. |
 | Stronger trust | Expanded | Karpathy's idea file asks for answers with citations and for health checks to spot contradictions. Here every number, quote, and claim about other people records where it came from and how sure the brain is, and when two sources disagree, both sides are kept and flagged for you. |
 | Decisions remembered | New | A running list of your decisions and open work, so a choice you made last week still holds and nothing gets dropped between sessions. |
 | Built-in checker | New | A small script that checks the whole brain for broken links, missing page details, missing index entries, and inconsistent names. It reports and never changes anything on its own. |
+| Checked backups | New | Say "back up" and the AI copies your brain off your computer, then checks the copy holds every file. Setup asks where copies go. |
 | Template updates | New | Say "check for template updates" and the AI offers improvements made to this template since you set up. |
 
 Some of the problems behind these additions:
@@ -129,6 +132,7 @@ Some of the problems behind these additions:
 - One page name was spelled two ways, so some links to it broke without anyone noticing.
 - Decisions made in one session were forgotten by the next.
 - Pages were tagged with the brain's own subject, which sorted nothing.
+- A brain lived in one folder on one laptop, with no copy anywhere else.
 
 ## Viewing in Obsidian
 

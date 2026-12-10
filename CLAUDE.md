@@ -22,6 +22,7 @@ The brain's skills are step-by-step instructions kept in this folder, in `skills
 | ingest | A new source arrives: a file lands in `raw/`, {{OWNER_FIRST}} pastes text or a link, shares a thought worth keeping, or says "ingest this", "file this", "save this", "add this to the brain". Use it even when the word "ingest" is never said. | `skills/ingest/SKILL.md` |
 | lint | {{OWNER_FIRST}} says "lint", "health check", "what's stale", "what's missing", "what should I look at", about 20 sources have been ingested since the last lint, or a scheduled health check runs. | `skills/lint/SKILL.md` |
 | courier | {{OWNER_FIRST}} says "share this", "make this shareable", "sanitize this", or wants to give a page to someone who doesn't have the brain. | `skills/courier/SKILL.md` |
+| backup | {{OWNER_FIRST}} says "back up", "backup", "make a backup", "save a copy somewhere safe", "is my brain backed up", "set up backups", "change where backups go", or needs to restore the brain from a backup. | `skills/backup/SKILL.md` |
 
 If a copy of one of these skills is also installed in the app, follow the copy in this folder. When a skill is added to `skills/`, add a row here and in `AGENTS.md`.
 

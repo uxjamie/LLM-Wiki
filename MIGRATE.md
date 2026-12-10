@@ -39,7 +39,7 @@ You need the template's files to copy from. Use whichever works:
 - **From GitHub:** each file is at `https://raw.githubusercontent.com/uxjamie/LLM-Wiki/main/<path>`, for example `.../main/BRAIN.md` or `.../main/skills/lint/tools/vault_check.py`. The full list is on the repository page.
 - **From a downloaded copy:** the owner gives you the folder path. Read from it. Never write into it.
 
-You will need: `BRAIN.md` (the rules template), `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md`, `GUIDE.md`, `skills/` (the three skills and `skills/lint/tools/`), `templates/`, `wiki/Vault Map.md`, `wiki/open-items.md`, `wiki/open-items-archive.md`, and, only if they apply, `wiki/queries.md`, `.obsidian/`, and `scripts/git-sync.sh`.
+You will need: `BRAIN.md` (the rules template), `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md`, `GUIDE.md`, `skills/` (the four skills, with `skills/lint/tools/` and `skills/backup/tools/`), `templates/`, `wiki/Vault Map.md`, `wiki/open-items.md`, `wiki/open-items-archive.md`, and, only if they apply, `wiki/queries.md`, `.obsidian/`, and `scripts/git-sync.sh`.
 
 Skip `SETUP.md`. It's for brand-new brains.
 
@@ -58,7 +58,7 @@ Look through the brain and write what you find to `outputs/_migration/YYYY-MM-DD
 7. **Templates, skills, and tools.** Page templates. Written procedures (skills) and where they live: in the folder, installed in an AI app, or both (for example a folder copy packaged into an installed plugin). Whether installed copies mention folder names. Scripts, including helper code inside skill folders. Whether it's a git repository or an Obsidian vault.
 8. **Collisions.** Every file the template would add that the brain already has, under the same name or for the same job, with what each version has that the other lacks: a health-check script, a sync script, templates, the index, the map, open items, queries.
 9. **Size of a rename.** For each folder that might be renamed, the files that mention its name, grouped: instructions and rules, skills and helper code, settings, pages, templates, and, to be left alone, outputs, log entries, and sources.
-10. **Schedules.** Anything that runs on the brain on a schedule, such as a weekly health check. Scheduled tasks live in the AI app, not in this folder, so reading files won't find them. Use the tool's task list if it has one, or ask: "Does anything already run on this brain on a schedule?" For each: how often it runs, the app that runs it, and every folder name or path its instructions mention.
+10. **Schedules.** Anything that runs on the brain on a schedule, such as a weekly health check. Scheduled tasks live in the AI app, not in this folder, so reading files won't find them. Use the tool's task list if it has one, or ask: "Does anything already run on this brain on a schedule?" For each: how often it runs, the app that runs it, and every folder name or path its instructions mention. Ask too whether the brain is backed up anywhere today, and how.
 11. **Baseline check.** If the brain has its own health-check script, run it and save the output. Then run the template's checker on the brain as it is now, pointing it at the current pages folder and rules file:
 
     ```
@@ -94,6 +94,7 @@ The plan covers:
 10. **Instructions file.** If one file mixes behavior and tool details, propose splitting it: behavior moves into the rules file, and tool details stay in `CLAUDE.md`. Keep one file if the owner prefers.
 11. **Obsidian and git.** Keep as they are.
 12. **Health check schedule.** If the brain already has one, keep it (default), and list any folder names in its instructions that a rename would break. If it has none, offer one, as setup does: "Want me to check the brain on my own every two weeks? I write a short report and change nothing until you say yes." Options: every two weeks (default), weekly, monthly, or no.
+13. **Backups.** If the brain is already backed up somewhere, keep that (default) and record it as the backup decision in the form the backup skill reads. If not, offer it as setup does: "Your brain lives in one folder on this computer. Where should I keep a copy?" Offer only the routes this tool can reach, in the skill's order, or not now.
 
 Wait for a yes. Revise and show it again if the owner changes anything substantial.
 
@@ -141,8 +142,8 @@ Report at the end of each checkpoint and wait for a yes before the next.
 4. **Skills.** As approved in step 2:
    - **Folder:** copy only the template skills the brain lacks, and fill in the brain's name.
    - **Folder with an installed copy:** as with folder, then tell the owner the installed copy needs rebuilding and reinstalling now, because it still mentions the old folder names.
-   - **Installed only:** write merged versions to `outputs/skill-updates/<name>/SKILL.md` for the owner to install.
-5. **Checker and scripts.** If the brain had its own health-check script, move it to `skills/lint/tools/extra_checks.py` first (and its tests to `test_extra_checks.py`), fix any old folder names inside it, and run it once to confirm it still works from its new place. Then copy `vault_check.py` and `test_vault_check.py` from the template's `skills/lint/tools/`. Apply any trimming the owner approved. Keep the brain's other scripts, and add the template's `scripts/git-sync.sh` only if the brain has no sync script and needs one. Copy the template's `CHANGELOG.md` and `GUIDE.md` to the brain's root. If the brain already has a `GUIDE.md`, it's the owner's: leave it and ask where the template's guide should go.
+   - **Installed only:** write merged versions to `outputs/skill-updates/<name>/SKILL.md` for the owner to install, and the template's version of any skill the brain lacks.
+5. **Checker and scripts.** If the brain had its own health-check script, move it to `skills/lint/tools/extra_checks.py` first (and its tests to `test_extra_checks.py`), fix any old folder names inside it, and run it once to confirm it still works from its new place. Then copy `vault_check.py` and `test_vault_check.py` from the template's `skills/lint/tools/`, and the template's `skills/backup/tools/` folder. Helper scripts live in the brain's folder even when its skills are installed. Apply any trimming the owner approved. Keep the brain's other scripts, and add the template's `scripts/git-sync.sh` only if the brain has no sync script and needs one. Copy the template's `CHANGELOG.md` and `GUIDE.md` to the brain's root. If the brain already has a `GUIDE.md`, it's the owner's: leave it and ask where the template's guide should go.
 6. **README.** Leave the owner's README as it is, apart from the folder-name fixes in checkpoint A. Offer to add a short "Everyday use" section and a line pointing to `GUIDE.md`.
 
 ## Step 5. Check
@@ -166,12 +167,14 @@ Write the second and third groups to `outputs/_migration/YYYY-MM-DD-findings.md`
 1. Log the move: `## [YYYY-MM-DD] update | Moved onto the LLM Wiki template v<version>`, with what changed and where the backup is.
 2. Record each decision from step 2 in the decisions log, newest first, with today's date.
 3. **Health check schedule.** If the owner said yes to a new one, create it now, after the check in step 5, so its first run works on the finished brain. Follow the adapter's *Scheduled health check* section, including its test run while the owner is still here, and record it in the decisions log. That test run picks up the findings file from step 5.
-4. Tell the owner, in plain words:
+4. **Backups.** If the owner chose a new backup destination, set it up now, after the health check, following the backup skill's *Set up* section, including the first backup and its full check. A routine the owner kept needs only its decision recorded.
+5. Tell the owner, in plain words:
    - what changed, and that their pages, sources, and decisions are all still there
    - where the backup is, and that it can be removed once they're happy
    - what the checker found, in the three groups, and that their own checks still run beside it
    - that "check for template updates" now works
    - whether a health check is scheduled, how often, and that each run leaves a report for them to approve
    - any installed skills to rebuild or replace, and where the files are
+   - where backups go, and to say "back up" every week or after a big change. The copy made in step 3 is a separate, one-off copy for undoing the move
 
 The backup, survey, plan, baseline, and findings stay until the owner decides to remove them.

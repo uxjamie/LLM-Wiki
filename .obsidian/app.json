@@ -6,6 +6,7 @@
   "showInlineTitle": true,
   "showUnsupportedFiles": true,
   "userIgnoreFilters": [
-    "outputs/_snapshots/"
+    "outputs/_snapshots/",
+    "outputs/_backups/"
   ]
 }

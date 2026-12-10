@@ -47,6 +47,13 @@ Ask these in one message (or one form, if your tool has a question widget). Give
 7. **Git.** "Do you want to use git? It's a tool that saves a history of every change so you can go back to an earlier version. If you haven't used it, choose no. The brain keeps its own written log of changes either way." Options: no (default), git in this folder only, or git with an online copy such as a private GitHub repository. With git, the AI only saves a version when the person asks.
 8. **Obsidian.** "Will you read the brain in Obsidian? It's a free app that shows your pages with clickable links and a map of how they connect. The brain works fine without it." Default: yes.
 9. **Regular health check.** "Want me to check the brain on my own every so often? I look for broken links, outdated facts, and gaps, and point out pages that should be connected. I write you a short report and change nothing until you say yes. Your computer needs to be on with this app open when it runs." Options: every two weeks (default), weekly, monthly, or no (you'll say "lint" when you want one). If the tool has no way to schedule a task, skip this question and suggest a calendar reminder at hand-over.
+10. **Backups.** "Right now your brain lives in one folder on this computer. If the computer breaks or is lost, the brain goes with it. Where should I keep a copy? When you say 'back up', I copy the brain there and check the copy is complete." Before asking, find what this tool can reach, and offer only those, in this order:
+    - the online copy from the git question, if they chose one. A backup then saves a version there.
+    - a cloud storage app connected to this tool, such as Google Drive, OneDrive or Dropbox
+    - a folder on this computer that a cloud service keeps in sync
+    - a file you leave in the brain's folder, for them to copy somewhere safe themselves
+
+    Default: the first one available. They can also say not now, and "set up backups" later.
 
 ### Default domains
 
@@ -80,7 +87,7 @@ Derive these from the answers, then show them in one short message:
 - **Purpose:** their two to four lines, tightened.
 - **Domains:** the final table with definitions.
 - **Prefixes:** one page-type row per domain for the Vault Map (see step 4.6), so the person sees how pages will be named.
-- **Audiences, confidentiality, git, Obsidian, health check:** their choices. The health check is scheduled last, in step 7, once the brain checks clean.
+- **Audiences, confidentiality, git, Obsidian, health check, backups:** their choices. The health check and backups are set up last, in step 7, once the brain checks clean.
 - **Files that change:** every file in step 4.
 
 Wait for a yes. Apply any changes they ask for, and show the plan again if the changes were large.
@@ -174,9 +181,11 @@ Then open three files and read them as a newcomer would: the rules file, `wiki/V
 
 Ask the person before touching this file. On their yes, move it to `outputs/_setup/SETUP-ARCHIVE-YYYY-MM-DD.md`. It is history now: the log and open-items hold what was decided.
 
-## Step 7. Schedule the health check and hand over
+## Step 7. Schedule the health check, set up backups, and hand over
 
 **Schedule it.** If the person chose a regular health check, create it now, following the adapter's *Scheduled health check* section (`CLAUDE.md` for Claude, `AGENTS.md` for other tools), including its test run while the person is still here. Record it in the decisions log and the log. If it can't be created, say why and suggest a calendar reminder instead.
+
+**Set up backups.** If the person chose where backups go, follow the backup skill's *Set up* section now, including the first backup and its full check while the person is still here. If it can't be done, say why, and tell them to say "set up backups" once it can.
 
 Then tell the person, briefly and in plain words (no file jargon):
 
@@ -184,6 +193,7 @@ Then tell the person, briefly and in plain words (no file jargon):
 - how to add the first source: drop a file into `raw/` or paste something into the chat and say "ingest this"
 - how to ask questions: just ask
 - how to keep it healthy: if a health check is scheduled, how often it runs, that each one leaves a report and a note in open items for them to review, and that it fixes nothing without their yes. Otherwise, say "lint" every couple of weeks
+- how to back up: where the copies go, that each one is checked, and to say "back up" every week or after a big change. If they said not now, that the brain exists only on this computer until they say "set up backups"
 - if they chose Obsidian, the Obsidian steps from the README
 - that `GUIDE.md` in the folder explains how to think about the brain and what to feed it first, and that they can ask you about it any time
 - that "check for template updates" brings in later improvements to the template
@@ -211,6 +221,7 @@ Talk to your AI in plain words. These phrases work, and so do your own versions 
 | Any question | The AI answers from your pages and says where each answer came from. |
 | "lint" or "health check" | The AI checks for broken links, outdated facts, and gaps, points out pages worth connecting, and suggests fixes before making them. <If scheduled: "It also runs on its own every <interval> and leaves a report for you to review."> |
 | "share this" | The AI makes a clean copy of a page for someone else, with private details removed, in `outputs/shared/`. |
+| "back up" | The AI copies your brain to <where backups go> and checks the copy is complete. Do it every week or after a big change. |
 | "check for template updates" | The AI looks for improvements to the template this brain came from and offers to add them. It backs up first and asks before touching anything you've changed. |
 
 ## Where things are

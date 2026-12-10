@@ -13,6 +13,36 @@ Newest first.
 
 ---
 
+## [0.3.0] 2026-12-10
+
+Adds a fourth skill, backup. Say "back up" and the AI copies the brain somewhere off the computer, then checks the copy is complete. With a git remote, a backup is a sync. Otherwise the AI zips the brain, puts the zip in cloud storage the owner chose, and checks it there. Setup and migration now ask where backups go.
+
+**Why:** a brain is one folder on one computer, and nothing in the template kept a copy anywhere else, so a lost or broken laptop took the brain with it. A copy nobody checks can also be missing files without anyone knowing. One real brain proved the full loop by hand: a zip uploaded to cloud storage, downloaded again, matched byte for byte, then unzipped with nothing missing. The skill makes that check part of every first backup.
+
+**Apply:**
+
+1. **Rules file.** Show each change and apply it on the owner's yes:
+   - In the directory diagram, change the `skills/` line to the template's (it adds `backup`). Under `outputs/`, add the template's `_backups/` line after `_snapshots/`, and turn the `└──` before `_snapshots/` into `├──`.
+   - In "Skills live in this folder", add `backup` to the list in the paragraph that starts "The brain's procedures are plain instructions". At the end of the paragraph that starts "**Where the skills live is recorded in the frontmatter:**", add the template's sentence that starts "A skill's helper scripts stay in this folder". At the end of the paragraph that starts "A skill may carry helper scripts", add the template's sentence that starts "`skills/backup/tools/backup.py`".
+   - In "Core workflows", after the bullet that starts "**Courier**", add the template's bullet that starts "**Backup**".
+   - In "Log format", add `backup` to the list of actions.
+   - If the rules file has a Confidentiality section, replace the sentence that starts "Nothing leaves this folder" with the template's two sentences.
+   - If the rules file has a Git section, add the template's sentence that starts "A request for a backup" after the bullet that starts "**{{OWNER_FIRST}} triggers every commit and push.**", with the owner's name filled in, and add `backup: <description>` to the commit messages.
+   - In "Template updates", in step 6 (it starts "**Template-owned helpers.**"), replace the first sentence with the template's, which adds `backup.py` and its tests. In the paragraph that starts "**Trust.**", replace "test scripts in `skills/lint/tools/`" with "test scripts in `skills/lint/tools/` and `skills/backup/tools/`".
+2. **The skill and its script.** Copy the template's `skills/backup/tools/` folder (`backup.py` and `test_backup.py`) into the brain's `skills/backup/tools/`, then run `python3 -B skills/backup/tools/test_backup.py`. All checks must pass. Then the skill itself, with the brain's name filled in where it says `{{BRAIN_NAME}}`:
+   - **With `skills: folder`:** copy the template's `skills/backup/SKILL.md` to the brain's `skills/backup/SKILL.md`.
+   - **With `skills: installed`:** write it to `outputs/skill-updates/backup/SKILL.md`, tell the owner it's a new skill to install and give the file's full path on this computer, and wait for a yes that it's installed (rules file, *Template updates*). The `tools/` folder stays in the brain's folder either way.
+3. **Adapters.** In `CLAUDE.md` and `AGENTS.md`, add the template's `backup` row to the "When to use each skill" table, after the `courier` row, with the owner's name filled in. With `skills: installed`, write the row as the other installed skills' rows are written.
+4. **The working folder.** Create `outputs/_backups/` with an empty `.gitkeep` in it. If the brain uses Obsidian, add `outputs/_backups/` to the excluded files in `.obsidian/app.json` (`userIgnoreFilters`), after `outputs/_snapshots/`. If the brain uses git, add the template's two `.gitignore` lines that start "# Backup zips".
+5. **The owner's guides.** If the brain has `GUIDE.md`, add the template's paragraph and example that start "**Back it up.**", before the paragraph that starts "**Run a health check.**", and the cheat-sheet row "Keep a copy safe", before the row "Check its health". If the brain's README has an "Everyday use" table, offer to add the "back up" row from the brain README in the template's `SETUP.md`, with where backups go filled in. Change the README only on a yes.
+6. **Where backups go.** If the decisions log already records how this brain is backed up, keep where it goes. On the owner's yes, rewrite that decision in the form the skill reads, `Backups: <route>, to <destination>.`, keeping its date and adding today's. Otherwise, offer to set up backups now, following the skill's *Set up* section, which runs the first backup with its full check. Not now is a fine answer.
+7. Tell the owner in a sentence or two: say "back up" every week or after a big change, and where the copies go, or that the brain exists only on this computer until they say "set up backups".
+8. Set `template_version` to `0.3.0`.
+
+The `SETUP.md` and `MIGRATE.md` changes (a backup question in setup and migration, and setting it up at the end) apply only to setting up or moving a brain, so nothing to apply here.
+
+---
+
 ## [0.2.14] 2026-12-09
 
 Adds `GUIDE.md`, a plain-language guide for the owner: how to think about a brain, what to feed it in the first two weeks, how to feed it and work with it, what stays out, and a prompt cheat sheet. The AI reads it when the owner asks how to use the brain.

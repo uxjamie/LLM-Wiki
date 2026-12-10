@@ -3,7 +3,7 @@ llm-wiki: rules
 brain: "{{BRAIN_NAME}}"
 owner: "{{OWNER}}"
 template: https://github.com/uxjamie/LLM-Wiki
-template_version: 0.3.0
+template_version: 0.3.1
 template_skipped: []
 skills: folder
 created: {{CREATED}}

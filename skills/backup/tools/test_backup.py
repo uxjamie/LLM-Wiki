@@ -49,7 +49,8 @@ KEPT = ['ATLAS.md', 'CLAUDE.md', 'wiki/index.md', 'wiki/log.md', 'wiki/People �
         'skills/lint/tools/extra_checks.py', '.obsidian/app.json', '.gitignore', '.git/HEAD']
 LEFT = ['outputs/_snapshots/2026-12-01-open-items.md', 'outputs/_backups/old.zip',
         'outputs/_to_delete/stale.md', '.trash/Deleted Page.md', '.obsidian/workspace.json',
-        'skills/lint/tools/__pycache__/vault_check.cpython-312.pyc', '.DS_Store', 'wiki/Thumbs.db']
+        'skills/lint/tools/__pycache__/vault_check.cpython-312.pyc', '.DS_Store', 'wiki/Thumbs.db',
+        '.fuse_hidden0000000e00000004', 'wiki/.fuse_hidden0000008a00000043']
 
 # ── the rules for what is left out ─────────────────────────────────────────
 ok('snapshots are left out', bk.left_out('outputs/_snapshots', True))
@@ -58,6 +59,9 @@ ok('Obsidian window layout is left out', bk.left_out('.obsidian/workspace.json',
 ok('Obsidian settings are kept', bk.left_out('.obsidian/app.json', False) is None)
 ok('git history is kept', bk.left_out('.git', True) is None)
 ok('a page is kept', bk.left_out('wiki/index.md', False) is None)
+ok('connected-folder leftovers are left out, at the root and deeper',
+   bk.left_out('.fuse_hidden0000000e00000004', False) and bk.left_out('wiki/.fuse_hidden0000008a00000043', False))
+ok('a page whose name only contains fuse is kept', bk.left_out('wiki/Ideas — fuse_hidden notes.md', False) is None)
 ok('a folder named like a left-out one elsewhere is kept', bk.left_out('wiki/_snapshots', True) is None)
 ok('brain names become safe file names', bk.safe_name('Sam\'s Brain: v2') == 'Sams-Brain-v2', bk.safe_name("Sam's Brain: v2"))
 
@@ -91,15 +95,23 @@ try:
     for rel in LEFT:
         ok(f'left out: {rel}', f'Atlas/{rel}' not in names)
     ok('an empty folder is kept', 'Atlas/templates/' in names)
+    with zipfile.ZipFile(zpath) as zf:
+        folder = zf.getinfo('Atlas/templates/')
+    ok('an empty folder carries the backup time, not 1980', folder.date_time[0] >= 2026, folder.date_time)
+    ok('an empty folder is marked as a folder', folder.is_dir() and folder.external_attr & 0x10)
     ok('left-out output folders are kept, empty', all(f'Atlas/{d}/' in names for d in bk.KEEP_EMPTY), sorted(names))
     ok('nothing inside a left-out folder is kept', not any(n.startswith('Atlas/outputs/_snapshots/') and n != 'Atlas/outputs/_snapshots/' for n in names))
     ok('the manifest lists every kept file', all(f'\tAtlas/{rel}' in manifest for rel in KEPT))
     ok('the manifest names the template version', '0.3.0' in manifest)
     ok('the restore note is in the zip, with the brain name', 'How to restore Atlas' in restore)
     ok('make reports what was left out', 'Left out: outputs/_snapshots/' in out, out)
+    ok('make reports what is waiting to be deleted, with its size',
+       'Left out: outputs/_to_delete/ (files waiting to be deleted): 1 file, ' in out, out)
+    ok('make reports connected-folder leftovers', 'leftovers from files deleted in a connected folder: 2 files' in out, out)
+    ok('no zip files inside, so no warning', 'Zip files inside this backup' not in out, out)
     ok('make reports that git history is kept', 'Includes .git' in out, out)
     ok('make reports the zip passed its check', 'Zip check: passed' in out, out)
-    ok('sizes read plainly', bk.human(500) == '500 bytes' and bk.human(5744912) == '5.5 MB (5,744,912 bytes)', bk.human(5744912))
+    ok('sizes read plainly', bk.human(1) == '1 byte' and bk.human(500) == '500 bytes' and bk.human(5744912) == '5.5 MB (5,744,912 bytes)', bk.human(5744912))
 
     # Two backups in the same minute get different names.
     now = datetime.datetime(2026, 12, 10, 16, 30)
@@ -112,6 +124,17 @@ try:
     ok('an earlier zip in outputs/_backups/ is never inside a new one',
        not any('_backups/' in n and not n.endswith('_backups/')
                for n in zipfile.ZipFile(os.path.join(root, bk.OUT_DIR, same_minute[0])).namelist()))
+
+    # An earlier backup left outside outputs/_backups/ is named before upload.
+    write(root, 'outputs/Atlas-backup-2026-11-02.zip', 'an old backup made by hand\n')
+    before = set(os.listdir(os.path.join(root, bk.OUT_DIR)))
+    code, out = run(['--vault', root, 'make'])
+    ok('make still succeeds with a zip inside', code == 0, out)
+    ok('make names a zip file it includes', 'Zip files inside this backup: 1' in out
+       and 'outputs/Atlas-backup-2026-11-02.zip' in out, out)
+    os.remove(os.path.join(root, 'outputs/Atlas-backup-2026-11-02.zip'))
+    for f in set(os.listdir(os.path.join(root, bk.OUT_DIR))) - before:
+        os.remove(os.path.join(root, bk.OUT_DIR, f))
 
     # ── check ──────────────────────────────────────────────────────────────
     code, out = run(['--vault', root, 'check', zpath])

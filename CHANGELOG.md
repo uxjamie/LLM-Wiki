@@ -13,6 +13,29 @@ Newest first.
 
 ---
 
+## [0.3.1] 2026-12-10
+
+Four fixes to backups, found in the first real brain to back up with the skill. Earlier backup zips made by hand get named before they ride along in every new backup. When the folder refuses deletes, the AI asks for permission before setting the local zip aside, and says how much is waiting to be deleted. Leftover files from connected folders stay out of backups. Empty folders in a zip carry the backup's date instead of 1980.
+
+**Why:** in one real brain, the first backup with the skill carried things it shouldn't. Two backup zips made by hand before the skill existed sat in `outputs/`, where backups don't skip them, so each new backup would have held the old ones. The AI there spotted them, but nothing in the skill told it to look. Its folder also refused deletes, so the local zip was moved to `outputs/_to_delete/`, where a full zip would pile up with every backup. And the zip held several hidden `.fuse_hidden` files: leftovers a connected folder makes when a file is deleted while still open.
+
+**Needs:** 0.3.0.
+
+**Apply:**
+
+1. **The script.** Replace `skills/backup/tools/backup.py` and `test_backup.py` with the template's, as the rules file's *Template updates* step 6 says for template-owned helpers, then run `python3 -B skills/backup/tools/test_backup.py`. All checks must pass.
+2. **The skill.** In `skills/backup/SKILL.md`:
+   - In "Back up: zip routes", step 1, after the sentence "Stop if that check fails.", add the template's sentences that start "If `make` names zip files inside the backup".
+   - In step 4, replace the sentence that starts "If this folder refuses deletes" with the template's three sentences that start the same way.
+   - In "Log and report", at the end of the paragraph that starts "Then tell the owner", add the template's sentence that starts "If `make` reported files waiting".
+
+   With `skills: installed`, write the updated skill to `outputs/skill-updates/backup/SKILL.md` with the brain's name filled in, tell the owner to replace the installed `backup` skill with it, giving the file's full path, and wait for a yes that it's installed (rules file, *Template updates*).
+3. **Earlier backups.** Look for zip files outside `outputs/_backups/` whose names show they're backups of this brain, such as `<brain>-backup-<date>.zip`. Show the owner the list and offer to move them into `outputs/_backups/`. Move them only on a yes.
+4. **Leftover files.** If the brain has files whose names start with `.fuse_hidden`, in any folder, tell the owner how many: they're leftovers from files deleted in a connected folder, and safe to delete once nothing has them open. Offer to delete them, asking for permission to delete in this folder first if it refuses deletes. Delete only on a yes.
+5. Set `template_version` to `0.3.1`.
+
+---
+
 ## [0.3.0] 2026-12-10
 
 Adds a fourth skill, backup. Say "back up" and the AI copies the brain somewhere off the computer, then checks the copy is complete. With a git remote, a backup is a sync. Otherwise the AI zips the brain, puts the zip in cloud storage the owner chose, and checks it there. Setup and migration now ask where backups go.

@@ -49,7 +49,7 @@ When there is no backup decision, or the owner asks to set up backups or change 
 
 ## Back up: zip routes
 
-1. **Make the zip.** From the brain's root: `python3 -B skills/backup/tools/backup.py make`. It writes `outputs/_backups/<brain>-backup-YYYY-MM-DD-HHMM.zip`, holding the brain in a folder named after it, a `RESTORE.txt` note and a manifest with a checksum for every file. It then checks the zip. Stop if that check fails.
+1. **Make the zip.** From the brain's root: `python3 -B skills/backup/tools/backup.py make`. It writes `outputs/_backups/<brain>-backup-YYYY-MM-DD-HHMM.zip`, holding the brain in a folder named after it, a `RESTORE.txt` note and a manifest with a checksum for every file. It then checks the zip. Stop if that check fails. If `make` names zip files inside the backup, stop and show the owner: an earlier backup made by hand would ride along in every backup from now on. Offer to move each one that is a backup into `outputs/_backups/`, which backups leave out, then make the zip again. Leave a zip that is a source or a deliverable where it is.
 2. **Put it at the destination.**
    - **Storage app:** upload the zip to the folder in the decision, with the app's own tool. Keep the file name.
    - **Synced folder:** copy the zip into it.
@@ -58,7 +58,7 @@ When there is no backup decision, or the owner asks to set up backups or change 
    - **Full check:** on the first backup, after the destination changes, and whenever the owner asks. Get the copy back from the destination into `outputs/_backups/`, then run `python3 -B skills/backup/tools/backup.py check <copy> --against <zip>`. It must report the two the same byte for byte. Then run `python3 -B skills/backup/tools/backup.py restore-test <copy>`. It unzips into a temporary folder outside the brain and compares the result with the brain. Run it before writing the log entry, so nothing has changed since the zip was made. It must report nothing missing, extra or different.
    - **Quick check:** every other time. The destination's copy must have the same name and the same size in bytes as the local zip. For a synced folder, run `check <copy> --against <zip>`, which is cheap there.
    - **Hand-off:** ask the owner to confirm the copy's size matches the local zip.
-4. **Remove the local copies** once the check passes: the zip and any copy fetched back for the full check. The destination keeps the history. If this folder refuses deletes, move them into `outputs/_to_delete/` and say so.
+4. **Remove the local copies** once the check passes: the zip and any copy fetched back for the full check. The destination keeps the history. If this folder refuses deletes, ask the owner for permission to delete in this folder, if the app offers a way, then delete. If it doesn't, or the owner says no, move them into `outputs/_to_delete/` and say so. A full zip lands there with every backup, so each report says how much is waiting.
 5. **Log it** (below).
 
 If any step fails, say what failed, keep the local zip, log the failure, and don't tell the owner the brain is backed up.
@@ -67,7 +67,7 @@ If any step fails, say what failed, keep the local zip, log the failure, and don
 
 Log each run: `## [YYYY-MM-DD] backup | <route> to <destination>: <file name or commit>, <files>, <size>, <full or quick> check passed`. A failed run: `## [YYYY-MM-DD] backup | Failed at <step>: <what happened>`.
 
-Then tell the owner in two or three sentences: where the backup is, how big, which check passed, and anything left out that they might expect to be in it. Earlier backups stay at the destination. Removing old ones there is the owner's call.
+Then tell the owner in two or three sentences: where the backup is, how big, which check passed, and anything left out that they might expect to be in it. If `make` reported files waiting in `outputs/_to_delete/`, say how many and how big, and offer to clear them once deletes are allowed. Earlier backups stay at the destination. Removing old ones there is the owner's call.
 
 ## Restore
 

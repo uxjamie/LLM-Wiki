@@ -11,7 +11,8 @@ The backup skill (skills/backup/SKILL.md) says when to run each command.
     (add --vault <path> to any of them to run from somewhere else)
 
 make          Zips everything a restore needs into outputs/_backups/, leaving out
-              copies and per-machine files (LEFT_OUT below). The zip holds the brain
+              copies and per-machine files (LEFT_OUT below), and names any zip file
+              it includes, which may be an earlier backup. The zip holds the brain
               in a folder named after it, plus RESTORE.txt and a manifest with a
               checksum for every file. It then checks the zip it wrote.
 check         Opens a zip and checks every file against its manifest. With --against,
@@ -61,6 +62,9 @@ LEFT_OUT_FILES = {
     '.obsidian/workspace.json', '.obsidian/workspace-mobile.json', '.obsidian/workspaces.json',
 }
 LEFT_OUT_FILE_NAMES = {'.DS_Store', 'Thumbs.db'}
+# A connected folder parks a file under this name when it's deleted while still open.
+# The ones left behind are leftovers, found anywhere in the brain.
+LEFT_OUT_PREFIXES = ('.fuse_hidden',)
 LEFT_OUT_SUFFIXES = ('.pyc',)
 
 RESTORE_TEXT = """\
@@ -144,6 +148,8 @@ def left_out(rel, is_dir):
         return "Obsidian's window layout for this computer"
     if base in LEFT_OUT_FILE_NAMES:
         return 'system file'
+    if base.startswith(LEFT_OUT_PREFIXES):
+        return 'leftovers from files deleted in a connected folder'
     if base.endswith(LEFT_OUT_SUFFIXES):
         return 'Python cache'
     return None
@@ -164,9 +170,9 @@ def collect(root):
                 continue
             why = left_out(rel, True)
             if why:
-                n = count_files(os.path.join(dirpath, d))
+                n, size = count_files(os.path.join(dirpath, d))
                 if n:
-                    skipped[f'{rel}/ ({why})'] = skipped.get(f'{rel}/ ({why})', 0) + n
+                    tally(skipped, f'{rel}/ ({why})', n, size)
                 if rel in KEEP_EMPTY:
                     kept_empty.append(rel)
             else:
@@ -183,8 +189,7 @@ def collect(root):
                 continue
             why = left_out(rel, False)
             if why:
-                skipped.setdefault(why, 0)
-                skipped[why] += 1
+                tally(skipped, why, 1, os.path.getsize(full))
                 continue
             files.append(rel)
             kept_here += 1
@@ -193,12 +198,21 @@ def collect(root):
     return files, sorted(empty_dirs + kept_empty), links, skipped
 
 
+def tally(skipped, why, n, size):
+    count, total = skipped.get(why, (0, 0))
+    skipped[why] = (count + n, total + size)
+
+
 def count_files(path):
-    """Files in a folder, not counting the placeholder that keeps an empty folder in git."""
-    n = 0
-    for _, _, fs in os.walk(path, followlinks=False):
-        n += len([f for f in fs if f != '.gitkeep'])
-    return n
+    """Files and bytes in a folder, not counting the placeholder that keeps an empty folder in git."""
+    n, size = 0, 0
+    for dirpath, _, fs in os.walk(path, followlinks=False):
+        for f in fs:
+            full = os.path.join(dirpath, f)
+            if f != '.gitkeep' and not os.path.islink(full) and os.path.isfile(full):
+                n += 1
+                size += os.path.getsize(full)
+    return n, size
 
 
 def read_manifest(zf):
@@ -258,7 +272,7 @@ def same_bytes(a, b):
 
 def human(n):
     if n < 1024:
-        return f'{n:,} bytes'
+        return '1 byte' if n == 1 else f'{n:,} bytes'
     size = n
     for unit in ('KB', 'MB', 'GB', 'TB'):
         size /= 1024
@@ -297,7 +311,9 @@ def cmd_make(root, now=None):
             lines.append(f'{h.hexdigest()}\t{size}\t{arc}')
             total += size
         for rel in empty_dirs:
-            zf.writestr(zipfile.ZipInfo(f'{top}/{rel}/'), b'')
+            info = zipfile.ZipInfo(f'{top}/{rel}/', date_time=now.timetuple()[:6])
+            info.external_attr = (0o40755 << 16) | 0x10      # a folder, readable by everyone
+            zf.writestr(info, b'')
         made = now.strftime('%Y-%m-%d %H:%M')
         version = fm.get('template_version', '?')
         head = [f'# Backup of {brain}, made {made}, template version {version}',
@@ -311,8 +327,14 @@ def cmd_make(root, now=None):
           + ('. Includes .git, so the history is kept.' if any(f.startswith('.git/') for f in files) else ''))
     print(f'Zip size: {human(os.path.getsize(zpath))}')
     print(f'Zip SHA-256: {sha256_file(zpath)}')
-    for why, count in sorted(skipped.items()):
-        print(f'Left out: {why}: {count} file{"" if count == 1 else "s"}')
+    for why, (count, size) in sorted(skipped.items()):
+        print(f'Left out: {why}: {count} file{"" if count == 1 else "s"}, {human(size)}')
+    inner = [f for f in files if f.lower().endswith('.zip')]
+    if inner:
+        print(f'Zip files inside this backup: {len(inner)}. If any is an earlier backup, move it into '
+              f'{OUT_DIR}/ and make the backup again, so backups stop carrying each other.')
+        for rel in inner:
+            print(f'  {rel} ({human(os.path.getsize(os.path.join(root, rel)))})')
     for rel in links:
         print(f'Not followed (a link to somewhere else): {rel}')
     if problems:

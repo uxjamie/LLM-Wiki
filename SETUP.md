@@ -160,7 +160,7 @@ Do these in order.
    - [[Vault Map]]
    ```
 
-9. **README.** Replace `README.md` with the brain's own README, using the block at the end of this file, filled in. Keep the "log this" and "prep my review" rows only if the person keeps a brag doc.
+9. **README.** Replace `README.md` with the brain's own README, using the block at the end of this file, filled in. Keep the "add this to my brag doc" and "prep my review" rows only if the person keeps a brag doc.
 10. **Obsidian.** If the person won't use Obsidian, move `.obsidian/` and `wiki/queries.md` to `outputs/_setup/obsidian/`. Then remove every mention of `queries`: its line in the rules file's directory diagram, the word in the rules file's `system` domain definition, its entry in `wiki/index.md`, and the mentions in `wiki/Vault Map.md` (the opening paragraph, the entry points, and the System row). If they will use Obsidian, update the colour groups in `.obsidian/graph.json` so each domain's prefix gets a colour, and drop groups for domains that were removed.
 11. **Git.** If the person chose git and git is not set up yet, run `git init -b main` in the folder (or, if the tool cannot run commands, give the person the commands). With a remote, ask for its URL and add it as `origin`. Don't commit. The first commit waits for the person's trigger.
 12. **Log.** Replace the placeholder entry in `wiki/log.md` with:
@@ -201,7 +201,7 @@ Then tell the person, briefly and in plain words (no file jargon):
 - how to back up: where the copies go, that each one is checked, and to say "back up" every week or after a big change. If they said not now, that the brain exists only on this computer until they say "set up backups"
 - if they chose Obsidian, the Obsidian steps from the README
 - that `GUIDE.md` in the folder explains how to think about the brain and what to feed it first, and that they can ask you about it any time
-- if they keep a brag doc: say "log this" when something lands, the AI adds wins it spots and marks them for checking, and "prep my review" drafts a self-review from it
+- if they keep a brag doc: it fills as they add things, the AI asks them to confirm each win it adds, "add this to my brag doc" covers a win that isn't in anything they've added, and "prep my review" drafts a self-review from it
 - that "check for template updates" brings in later improvements to the template
 
 ---
@@ -228,7 +228,7 @@ Talk to your AI in plain words. These phrases work, and so do your own versions 
 | "lint" or "health check" | The AI checks for broken links, outdated facts, and gaps, points out pages worth connecting, and suggests fixes before making them. <If scheduled: "It also runs on its own every <interval> and leaves a report for you to review."> |
 | "share this" | The AI makes a clean copy of a page for someone else, with private details removed, in `outputs/shared/`. |
 | "back up" | The AI copies your brain to <where backups go> and checks the copy is complete. Do it every week or after a big change. |
-| "log this: <what you did>" | The AI adds it to your brag doc, the record of your work and what came of it. It also adds wins it spots in what you file, marked for you to check. |
+| "add this to my brag doc: <what you did>" | Your brag doc records your work and what came of it. It fills as you add things: the AI spots wins and asks you to confirm them. Use this for a win that isn't in anything you've added. |
 | "prep my review" | The AI drafts your self-review from your brag doc, with a source for every claim, and tells you what's missing. |
 | "check for template updates" | The AI looks for improvements to the template this brain came from and offers to add them. It backs up first and asks before touching anything you've changed. |
 

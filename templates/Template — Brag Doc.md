@@ -12,7 +12,7 @@ sources: 0
 
 # {{OWNER_FIRST}} — Brag Doc ()
 
-What {{OWNER_FIRST}} did this period and what came of it. Each entry is a short claim with a link to the page or source that holds the evidence. The rules are in the rules file, *Brag doc*. To add to it, say "Log this: what you did and what came of it". At review time, say "prep my review".
+What {{OWNER_FIRST}} did this period and what came of it. Each entry is a short claim with a link to the page or source that holds the evidence. The rules are in the rules file, *Brag doc*. It fills as {{OWNER_FIRST}} adds things to the brain: the AI adds wins it spots and asks to confirm them. For a win that isn't in anything added, say "Add this to my brag doc: what you did and what came of it". At review time, say "prep my review".
 
 ## Entries
 

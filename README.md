@@ -66,7 +66,7 @@ You talk to your AI in plain words. These phrases work, and so do your own versi
 | "lint" or "health check" | The AI checks the brain for broken links, outdated facts, and gaps, points out pages that should be connected, then suggests fixes and waits for your yes. Every couple of weeks is plenty. Setup can schedule it to run on its own; you still approve every fix. |
 | "share this" | The AI makes a clean copy of a page for someone who doesn't have your brain, with private details removed. |
 | "back up" | The AI copies your brain somewhere off your computer and checks the copy is complete before it says it's done. Setup asks where copies go. Every week, or after a big change, is a good habit. |
-| "log this", "prep my review" | If you keep a brag doc, a running record of your work and what came of it, "log this" adds to it. The AI also adds wins it spots in what you file, marked for you to check. "Prep my review" drafts a self-review from it, with a source for every claim. Setup asks whether you want one. |
+| "add this to my brag doc", "prep my review" | If you keep a brag doc, a running record of your work and what came of it, it fills as you add things: the AI spots wins and asks you to confirm them. "Add this to my brag doc" covers a win that isn't in anything you've added. "Prep my review" drafts a self-review from it, with a source for every claim. Setup asks whether you want one. |
 | "check for template updates" | The AI looks here for improvements to this template and offers to add them to your brain. It backs up what it will touch first, asks about anything you've changed yourself, and remembers what you turn down. |
 
 ## What's in the folder

@@ -1,11 +1,11 @@
 ---
 name: lint
-description: Run a health check on the {{BRAIN_NAME}} brain. Applies only when working inside the {{BRAIN_NAME}} folder, an LLM Wiki brain. Use on "lint", "health check", "audit the brain", "what's stale", "what's missing", "what should I look at", on a schedule, or about every 20 ingests. Keeps the wiki consistent as it grows and surfaces connections the owner might miss.
+description: Run a health check on the {{BRAIN_NAME}} brain. Applies only when working inside the {{BRAIN_NAME}} folder, an LLM Wiki brain. Use on "lint", "health check", "audit the brain", "what's stale", "what's missing", "what should I look at", "update my brag doc", "catch up my brag doc", "what's unchecked in my brag doc", on a schedule, or about every 20 ingests. Keeps the wiki consistent as it grows and surfaces connections the owner might miss.
 ---
 
 # Lint
 
-Trigger on "lint", "health check", "audit the brain", "what's stale", "what's missing", or a schedule.
+Trigger on "lint", "health check", "audit the brain", "what's stale", "what's missing", or a schedule. "Update my brag doc" and "catch up my brag doc" run the *Brag doc catch-up* below.
 
 ## Guard, first, always
 
@@ -39,6 +39,10 @@ Confirm you are inside the {{BRAIN_NAME}} brain: the folder's root holds the rul
 4. **Write the report** to `outputs/lint-YYYY-MM-DD.md`, grouped by type, most urgent first, connection candidates last.
 5. **Propose fixes and wait for approval** before changing pages. Renames always wait: list each file and every page whose links will change. Trivial repairs (a missing wikilink, an index line) can go ahead if the owner has allowed it.
 6. **Log it:** `## [YYYY-MM-DD] lint | summary`. If the brain uses git, end with `Not committed, awaiting the owner's trigger.`
+
+## Brag doc catch-up
+
+When the owner says "update my brag doc", "catch up my brag doc", or asks what's unchecked in it, run only the brag doc check from step 2, no mechanical check and no report file. Ask about each finding in one list in the reply: entries to confirm, wins found on pages that never reached the brag doc, entries whose result has come in. Make each change on a yes. Log it as `lint | brag doc catch-up`.
 
 ## Scheduled runs
 

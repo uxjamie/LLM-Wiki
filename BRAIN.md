@@ -248,14 +248,23 @@ A brag doc is a running record of {{OWNER_FIRST}}'s own work and what came of it
 - **A career ladder, rubric, or job descriptions** for {{OWNER_FIRST}}'s level and the next one shape the brag doc. Ingest them like any source and link the page from the brag doc. Entries then name its areas under *Counts toward*, and `brag` reports the areas with no evidence. `brag` can also compare everything in the brain against another level and show the gaps (the skill's *Level check*).
 - **A win is something {{OWNER_FIRST}} did, plus a result someone can point to.** Strong signals:
   - something they shipped, launched, presented, or delivered, with its outcome
-  - an outcome of their work: an approval, adoption, a number that moved, a budget, a hire
+  - an outcome of their work: an approval from someone else, adoption, a number that moved, a budget, a hire
   - feedback about them from someone else
-  - progress on one of the goals on the page
+  - a result on one of the goals on the page: something delivered, approved, or shipped. Work under way is not yet progress
   - a change in their scope or role, such as being asked to lead something
-- **Plans and drafts are not wins.** A spec, draft, brief, plan, or design describes what is being made, so it never makes an entry on its own. Neither does a meeting {{OWNER_FIRST}} only attended, or a team result where their part isn't shown.
-- **How entries arrive.** "Log this" from {{OWNER_FIRST}} always adds an entry. Ingest adds an entry for a strong signal, marked `*Added by the AI, not yet checked.*`, and names it in its report. When their part or the result is unclear, ingest names it in the report as a possible win and adds nothing until {{OWNER_FIRST}} says so. The mark comes off once {{OWNER_FIRST}} confirms the entry. When a later source moves the same work on, from planned to shipped for example, update its entry. Never add a second one.
+- **Plans and drafts are not wins.** A spec, draft, brief, plan, or design describes what is being made, so it never makes an entry on its own. Neither does a meeting {{OWNER_FIRST}} only attended, a team result where their part isn't shown, or {{OWNER_FIRST}}'s own sign-off on something.
+- **How entries arrive.** Every way of adding something goes through ingest, and ingest checks each source for wins: "ingest this", "log this", "save this", a file in `raw/`. No special words are needed.
+  - **{{OWNER_FIRST}} says it's a win** ("add this to my brag doc", "that's a win"): add the entry. It needs no check.
+  - **A clear win:** add the entry, marked `*Added by the AI, not yet checked.*`, and ask {{OWNER_FIRST}} to confirm it before ingest ends. A yes removes the mark. A no removes the entry.
+  - **Not sure** (their part or the result is unclear): ask, and add it only on a yes.
+  - **Several sources at once:** ask once, at the end, in one list.
+  - **No answer:** the mark stays, and the next health check lists the entry.
+  - **The same work moving on,** from planned to shipped for example, updates its entry. Never add a second one.
+  - **Goal progress and feedback** follow their entry: when the entry waits for a yes, so do they.
+- **Dates.** Use the date the source gives. When it gives only a latest date, write `by YYYY-MM-DD`. When the source can't place the date inside the period, ask.
 - **The page also holds** feedback received, the period's goals with their progress, and lessons and misses.
 - **The trust layer applies.** A number or a quote in an entry carries its source and label, like anywhere else.
+- **Questions about it** ("what did I do this quarter?") are answered in the reply, from the brag doc, with links to its entries. Only a draft from `brag` writes a file.
 
 ---
 

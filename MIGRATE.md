@@ -178,6 +178,6 @@ Write the second and third groups to `outputs/_migration/YYYY-MM-DD-findings.md`
    - whether a health check is scheduled, how often, and that each run leaves a report for them to approve
    - any installed skills to rebuild or replace, and where the files are
    - where backups go, and to say "back up" every week or after a big change. The copy made in step 3 is a separate, one-off copy for undoing the move
-   - if they keep a brag doc: say "log this" when something lands, and "prep my review" at review time
+   - if they keep a brag doc: it fills as they add things, the AI asks them to confirm each win, "add this to my brag doc" covers anything else, and "prep my review" drafts a self-review at review time
 
 The backup, survey, plan, baseline, and findings stay until the owner decides to remove them.

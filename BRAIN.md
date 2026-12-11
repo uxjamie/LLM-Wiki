@@ -245,6 +245,7 @@ A brag doc is a running record of {{OWNER_FIRST}}'s own work and what came of it
 
 - **One page per period:** `{{OWNER_FIRST}} — Brag Doc (<period>)`, from `Template — Brag Doc`, domain `personal`, audience `internal`. The period is the one the decisions log names: a calendar year (`2026`), a fiscal year (`FY2027`), or a review cycle (`H1 2026`). A new period starts a new page. The finished page keeps its entries and becomes `evergreen`.
 - **An entry is a claim plus a pointer.** A line or two says what {{OWNER_FIRST}} did, their role (led, contributed, or advised), and what came of it. A link points to the page or source that holds the detail and the evidence. The detail stays there and is never copied in. Each entry carries a date, a status (`done`, `outcome pending`, or `superseded`), who saw it, and the area it counts toward. Where credit is shared, a credit note says how to word it.
+- **A career ladder, rubric, or job descriptions** for {{OWNER_FIRST}}'s level and the next one shape the brag doc. Ingest them like any source and link the page from the brag doc. Entries then name its areas under *Counts toward*, and `brag` reports the areas with no evidence.
 - **A win is something {{OWNER_FIRST}} did, plus a result someone can point to.** Strong signals:
   - something they shipped, launched, presented, or delivered, with its outcome
   - an outcome of their work: an approval, adoption, a number that moved, a budget, a hire
@@ -315,7 +316,7 @@ These rules cover anything written for a reader outside the brain: a courier cop
 
 - **The reader sets the tier.** Take the tier from the Audiences table and ask once if it's unclear. A wider tier gets plainer language: acronyms spelled out, internal codes and trust labels left out of the text.
 - **Never goes out:** {{OWNER_FIRST}}'s candid read on other people (people pages hold it), private detail about anyone else, internal-only context, financial and confidential figures, anything marked `confidential`, `internal`, `needs-review`, or do-not-share, and unresolved conflicts.
-- **Pages about {{OWNER_FIRST}} stay in,** with one exception. `brag` writes from the brag doc, so its entries, and the claims they point to, can go out in a brag draft. A working-style page and other pages about {{OWNER_FIRST}} still stay in.
+- **Pages about {{OWNER_FIRST}} stay in,** with one exception. `brag` writes from the brag doc, so its entries and feedback received, and the claims they point to, can go out in a brag draft, with the names, numbers, and quotes that show the impact. A working-style page and other pages about {{OWNER_FIRST}} still stay in.
 - **Hold the trust layer.** A Hypothesis never goes out as fact. Keep its hedge or soften the claim. Drop or flag any third-party or numerical claim with no source in the brain.
 - **Flag rather than cut silently,** and tell {{OWNER_FIRST}} what was removed.
 - **The original never changes.** Copies and drafts go to `outputs/`.

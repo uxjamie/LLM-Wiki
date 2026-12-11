@@ -95,6 +95,7 @@ The plan covers:
 11. **Obsidian and git.** Keep as they are.
 12. **Health check schedule.** If the brain already has one, keep it (default), and list any folder names in its instructions that a rename would break. If it has none, offer one, as setup does: "Want me to check the brain on my own every two weeks? I write a short report and change nothing until you say yes." Options: every two weeks (default), weekly, monthly, or no.
 13. **Backups.** If the brain is already backed up somewhere, keep that (default) and record it as the backup decision in the form the backup skill reads. If not, offer it as setup does: "Your brain lives in one folder on this computer. Where should I keep a copy?" Offer only the routes this tool can reach, in the skill's order, or not now.
+14. **Brag doc.** Offer it as setup does, with the period it follows. If the brain already keeps a record of the owner's work (a wins log, a career page, a self-review), say so. Keep theirs as it is, and offer to start the brag doc from it, each entry pointing back to where it came from. If they say no, the brag skill still arrives with the other skills and stays off until they say "start a brag doc".
 
 Wait for a yes. Revise and show it again if the owner changes anything substantial.
 
@@ -168,7 +169,8 @@ Write the second and third groups to `outputs/_migration/YYYY-MM-DD-findings.md`
 2. Record each decision from step 2 in the decisions log, newest first, with today's date.
 3. **Health check schedule.** If the owner said yes to a new one, create it now, after the check in step 5, so its first run works on the finished brain. Follow the adapter's *Scheduled health check* section, including its test run while the owner is still here, and record it in the decisions log. That test run picks up the findings file from step 5.
 4. **Backups.** If the owner chose a new backup destination, set it up now, after the health check, following the backup skill's *Set up* section, including the first backup and its full check. A routine the owner kept needs only its decision recorded.
-5. Tell the owner, in plain words:
+5. **Brag doc.** If the owner said yes, follow the brag skill's *Start a brag doc* section now, with the period they chose.
+6. Tell the owner, in plain words:
    - what changed, and that their pages, sources, and decisions are all still there
    - where the backup is, and that it can be removed once they're happy
    - what the checker found, in the three groups, and that their own checks still run beside it
@@ -176,5 +178,6 @@ Write the second and third groups to `outputs/_migration/YYYY-MM-DD-findings.md`
    - whether a health check is scheduled, how often, and that each run leaves a report for them to approve
    - any installed skills to rebuild or replace, and where the files are
    - where backups go, and to say "back up" every week or after a big change. The copy made in step 3 is a separate, one-off copy for undoing the move
+   - if they keep a brag doc: say "log this" when something lands, and "prep my review" at review time
 
 The backup, survey, plan, baseline, and findings stay until the owner decides to remove them.

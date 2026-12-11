@@ -117,9 +117,9 @@ You talk to the brain in plain words. A few habits make the most difference.
 
 > "What's open? Which of these can I close?"
 
-**Keep a record of your own work.** If you said yes to pages about you, log what you do as it happens. Months later, it's all there when you need it.
+**Keep a brag doc.** A brag doc is a running record of your own work and what came of it. Say yes in setup, or "start a brag doc" any time. When something lands, say "log this". The AI also adds wins it spots in what you file and marks them for you to check, and each health check lists the ones it missed. At review time, it drafts your self-review from the record, with a source for every claim, and tells you what's thin.
 
-> "Log this: I ran the planning workshop and we cut the backlog by a third." Later: "Draft my self-review from what I've logged this year."
+> "Log this: I ran the planning workshop and we cut the backlog by a third." Later: "Prep my review for this year. It's for my manager."
 
 **Share safely.** Ask it to make a page shareable. It writes a standalone copy for the reader you name, with private detail removed, and leaves the original alone. Read the copy before you send it.
 
@@ -158,7 +158,8 @@ Copy these and fill in your own details.
 | Find connections | "What links [one topic] and [another topic]?" |
 | Get a review | "Review this draft against what you know about [topic or person]." |
 | Log your work | "Log this: [what you did and what came of it]." |
-| Prepare a review | "Draft my self-review from what I've logged." |
+| Start a brag doc | "Start a brag doc." |
+| Prepare a review | "Prep my review for [period]. It's for [who reads it]." |
 | Share a page | "Make [page] shareable for [who will read it]." |
 | Keep a copy safe | "Back up the brain." |
 | Check its health | "Run a lint." |

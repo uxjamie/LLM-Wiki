@@ -43,11 +43,12 @@ Ask these in one message (or one form, if your tool has a question widget). Give
 3. **Purpose.** "What is this brain for? Give me two to four things you want it to hold or help with. What should stay out?"
 4. **Domains.** Propose the default domains below, adjusted to their purpose, and ask them to confirm, rename, add, or drop. Explain: "Every page gets one domain as its first tag. A domain says what kind of page it is, so the list should split the brain into useful groups."
 5. **Pages about you.** "Do you want pages about yourself, like how you work and write, or your background? They help the AI work the way you like. This adds a `personal` domain." Default: yes, with one starter page, `<First name> — Working Style`.
-6. **Sharing.** "Will anything in here belong to your employer or a client? If so, I'll treat everything as confidential and keep it from leaking into anything you share." If yes, the Confidentiality section stays and pages can carry `confidential: employer`. Then: "Who might you share things from this brain with: no one, your team, or the public?" This sets the sharing levels. Default: `internal` (just you), `team`, `public`.
-7. **Git.** "Do you want to use git? It's a tool that saves a history of every change so you can go back to an earlier version. If you haven't used it, choose no. The brain keeps its own written log of changes either way." Options: no (default), git in this folder only, or git with an online copy such as a private GitHub repository. With git, the AI only saves a version when the person asks.
-8. **Obsidian.** "Will you read the brain in Obsidian? It's a free app that shows your pages with clickable links and a map of how they connect. The brain works fine without it." Default: yes.
-9. **Regular health check.** "Want me to check the brain on my own every so often? I look for broken links, outdated facts, and gaps, and point out pages that should be connected. I write you a short report and change nothing until you say yes. Your computer needs to be on with this app open when it runs." Options: every two weeks (default), weekly, monthly, or no (you'll say "lint" when you want one). If the tool has no way to schedule a task, skip this question and suggest a calendar reminder at hand-over.
-10. **Backups.** "Right now your brain lives in one folder on this computer. If the computer breaks or is lost, the brain goes with it. Where should I keep a copy? When you say 'back up', I copy the brain there and check the copy is complete." Before asking, find what this tool can reach, and offer only those, in this order:
+6. **Brag doc.** "Want me to keep a brag doc? It's a running record of what you do and what comes of it: work you ship, results, praise, progress on your goals. I add to it as you add things to the brain, and at review time I draft your self-review from it, with a source for every claim." Default: yes if the brain covers their work, otherwise no. If yes: "Should it follow the calendar year, your organization's fiscal year (which month does it start?), or your review cycle?" If they said no to pages about themselves: "A brag doc is a page about you, so I'll keep a `personal` group just for it." If no: "You can say 'start a brag doc' any time."
+7. **Sharing.** "Will anything in here belong to your employer or a client? If so, I'll treat everything as confidential and keep it from leaking into anything you share." If yes, the Confidentiality section stays and pages can carry `confidential: employer`. Then: "Who might you share things from this brain with: no one, your team, or the public?" This sets the sharing levels. Default: `internal` (just you), `team`, `public`.
+8. **Git.** "Do you want to use git? It's a tool that saves a history of every change so you can go back to an earlier version. If you haven't used it, choose no. The brain keeps its own written log of changes either way." Options: no (default), git in this folder only, or git with an online copy such as a private GitHub repository. With git, the AI only saves a version when the person asks.
+9. **Obsidian.** "Will you read the brain in Obsidian? It's a free app that shows your pages with clickable links and a map of how they connect. The brain works fine without it." Default: yes.
+10. **Regular health check.** "Want me to check the brain on my own every so often? I look for broken links, outdated facts, and gaps, and point out pages that should be connected. I write you a short report and change nothing until you say yes. Your computer needs to be on with this app open when it runs." Options: every two weeks (default), weekly, monthly, or no (you'll say "lint" when you want one). If the tool has no way to schedule a task, skip this question and suggest a calendar reminder at hand-over.
+11. **Backups.** "Right now your brain lives in one folder on this computer. If the computer breaks or is lost, the brain goes with it. Where should I keep a copy? When you say 'back up', I copy the brain there and check the copy is complete." Before asking, find what this tool can reach, and offer only those, in this order:
     - the online copy from the git question, if they chose one. A backup then saves a version there.
     - a cloud storage app connected to this tool, such as Google Drive, OneDrive or Dropbox
     - a folder on this computer that a cloud service keeps in sync
@@ -87,7 +88,7 @@ Derive these from the answers, then show them in one short message:
 - **Purpose:** their two to four lines, tightened.
 - **Domains:** the final table with definitions.
 - **Prefixes:** one page-type row per domain for the Vault Map (see step 4.6), so the person sees how pages will be named.
-- **Audiences, confidentiality, git, Obsidian, health check, backups:** their choices. The health check and backups are set up last, in step 7, once the brain checks clean.
+- **Brag doc, audiences, confidentiality, git, Obsidian, health check, backups:** their choices. The health check and backups are set up last, in step 7, once the brain checks clean.
 - **Files that change:** every file in step 4.
 
 Wait for a yes. Apply any changes they ask for, and show the plan again if the changes were large.
@@ -125,7 +126,11 @@ Do these in order.
 7. **Templates.** For each domain that was dropped, move its template from `templates/` to `outputs/_setup/unused-templates/`. One exception: `Template — Meeting` is tagged `projects` but useful in most brains. If `projects` was dropped, retag it to the surviving domain meetings fit best (ask if unclear) and move its `Meetings —` prefix to that domain's row in the Vault Map. For a new domain that needs a recurring page shape, write a template following the pattern of the others. Every template's first tag must be a domain from the final list.
 8. **Owner page.** If the person wants pages about themselves, create `wiki/<First name> — Working Style.md` from the stub below, add it to the index under the `personal` section, and keep the rules file's working-style paragraph pointing at it.
 
-   If the person does not want pages about themselves, remove every trace of `personal`: the working-style paragraph in the rules file, the `personal` row of its Domains table, the two sentences after that table that use a page about the owner as the example, the "Pages about <owner>" bullet in the Confidentiality section (if kept), the Personal rows of both Vault Map tables, the `## Personal` index section, and the owner's colour group in `.obsidian/graph.json`.
+   If the person does not want pages about themselves but wants a brag doc, keep the `personal` domain and everything below that depends on it, and remove only the working-style paragraph in the rules file.
+
+   If the person wants neither, remove every trace of `personal`: the working-style paragraph in the rules file, the `personal` row of its Domains table, the two sentences after that table that use a page about the owner as the example, the bullet that starts "**Pages about <owner> stay in,**" in *Sharing outside the brain*, the Personal rows of both Vault Map tables, the `## Personal` index section, and the owner's colour group in `.obsidian/graph.json`. Step 4.7 moves `Template — Brag Doc` aside with the other `personal` template. The brag skill stays: it is off until the person says "start a brag doc", and then it adds `personal` back.
+
+   **Brag doc.** If the person wants one, create `wiki/<First name> — Brag Doc (<period>).md` from `Template — Brag Doc`, with the period they chose (`2026`, `FY2027`, `H1 2026`), and add it to the index under the `personal` section. Step 4.13 records `Brag doc: follows <period>.` in the decisions log, which is what turns on the brag doc steps in ingest and lint.
 
    ```markdown
    ---
@@ -155,7 +160,7 @@ Do these in order.
    - [[Vault Map]]
    ```
 
-9. **README.** Replace `README.md` with the brain's own README, using the block at the end of this file, filled in.
+9. **README.** Replace `README.md` with the brain's own README, using the block at the end of this file, filled in. Keep the "log this" and "prep my review" rows only if the person keeps a brag doc.
 10. **Obsidian.** If the person won't use Obsidian, move `.obsidian/` and `wiki/queries.md` to `outputs/_setup/obsidian/`. Then remove every mention of `queries`: its line in the rules file's directory diagram, the word in the rules file's `system` domain definition, its entry in `wiki/index.md`, and the mentions in `wiki/Vault Map.md` (the opening paragraph, the entry points, and the System row). If they will use Obsidian, update the colour groups in `.obsidian/graph.json` so each domain's prefix gets a colour, and drop groups for domains that were removed.
 11. **Git.** If the person chose git and git is not set up yet, run `git init -b main` in the folder (or, if the tool cannot run commands, give the person the commands). With a remote, ask for its URL and add it as `origin`. Don't commit. The first commit waits for the person's trigger.
 12. **Log.** Replace the placeholder entry in `wiki/log.md` with:
@@ -196,6 +201,7 @@ Then tell the person, briefly and in plain words (no file jargon):
 - how to back up: where the copies go, that each one is checked, and to say "back up" every week or after a big change. If they said not now, that the brain exists only on this computer until they say "set up backups"
 - if they chose Obsidian, the Obsidian steps from the README
 - that `GUIDE.md` in the folder explains how to think about the brain and what to feed it first, and that they can ask you about it any time
+- if they keep a brag doc: say "log this" when something lands, the AI adds wins it spots and marks them for checking, and "prep my review" drafts a self-review from it
 - that "check for template updates" brings in later improvements to the template
 
 ---
@@ -222,6 +228,8 @@ Talk to your AI in plain words. These phrases work, and so do your own versions 
 | "lint" or "health check" | The AI checks for broken links, outdated facts, and gaps, points out pages worth connecting, and suggests fixes before making them. <If scheduled: "It also runs on its own every <interval> and leaves a report for you to review."> |
 | "share this" | The AI makes a clean copy of a page for someone else, with private details removed, in `outputs/shared/`. |
 | "back up" | The AI copies your brain to <where backups go> and checks the copy is complete. Do it every week or after a big change. |
+| "log this: <what you did>" | The AI adds it to your brag doc, the record of your work and what came of it. It also adds wins it spots in what you file, marked for you to check. |
+| "prep my review" | The AI drafts your self-review from your brag doc, with a source for every claim, and tells you what's missing. |
 | "check for template updates" | The AI looks for improvements to the template this brain came from and offers to add them. It backs up first and asks before touching anything you've changed. |
 
 ## Where things are

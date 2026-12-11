@@ -71,6 +71,7 @@ Everything you write lives in `wiki/` (knowledge) or `outputs/` (deliverables). 
 | Meeting notes | projects | `Template — Meeting` | `Meetings — <title>` |
 | Method, reference, checklist | tools | none, match a sibling | `Tools — <title>` |
 | Page about {{OWNER_FIRST}} | personal | none, match a sibling | `{{OWNER_FIRST}} — <topic>` |
+| Brag doc, one per period (rules file, *Brag doc*) | personal | `Template — Brag Doc` | `{{OWNER_FIRST}} — Brag Doc (<period>)` |
 
 ### Rules of the road
 

@@ -22,6 +22,15 @@ Confirm you are inside the {{BRAIN_NAME}} brain: the folder's root holds the rul
    - **Open-items drift.** Items finished in the log but never moved to the archive. Decisions made in chat that never reached the decisions log. Decisions now superseded, or folded into the rules file, an adapter or a page, still sitting in the live file. Step 1 flags checked items left behind and a file past 25 KB. Propose the moves (rules file, *Session protocol*). Never run an archive pass unasked.
    - **Missing pages.** Concepts or people mentioned across several pages without a page of their own. Step 1's undefined acronyms are leads here: propose where each definition belongs, usually where the term first matters or on a glossary page, or that it join the rules file's Known acronyms table. Never add a definition unasked.
    - **Unanswered questions.** Read each one step 1 lists. Name the source or the person that could answer it, and whether several questions point at the same missing page.
+   - **Brag doc.** Skip this if the brain keeps none (rules file, *Brag doc*). Otherwise read the current period's page and list:
+     - entries still marked `*Added by the AI, not yet checked.*`, for the owner to confirm or remove
+     - entries at `outcome pending` whose source page now shows the result, with the update to make
+     - goals with no progress this period
+     - wins on pages changed since the last lint that never reached the brag doc, each with its page, judged by the rules file's list of strong signals and what is not a win
+     - no new entry in the last four weeks, in one line
+     - the period has ended and no page for the next one exists
+
+     Propose each change. Add, confirm, or remove entries only on the owner's yes.
    - **Root docs.** Read the rules file, `CLAUDE.md`, `AGENTS.md`, and `README.md` against the real folder: paths, the directory diagram, the skill table, and workflow notes. A root doc that contradicts the real tree misleads every later session.
    - **Rules in two homes.** Behavior belongs in the rules file. Tool mechanics belong in the adapters. Page types and prefixes belong in the Vault Map. Flag a behavioral rule copied into an adapter, a tool mechanic in the rules file, and a skill that restates a rule instead of pointing at it. A skill's numbered step gets obeyed more readily than a policy paragraph, so a restated rule that drifts does real damage.
    - **Skill links are not findings.** `[[ingest]]`, `[[lint]]`, and `[[courier]]` resolve to nothing on purpose. Never create stub pages for them.

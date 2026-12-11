@@ -13,6 +13,43 @@ Newest first.
 
 ---
 
+## [0.4.0] Pilot, not released
+
+> **Pilot brains:** apply every step except the last, so `template_version` stays where it is, and log the commit you applied from. Remove this note at release.
+
+Adds a brag doc: an optional running record of the owner's own work and what came of it. Ingest adds wins it spots and marks them for checking, lint lists the ones it missed, and a fifth skill, brag, drafts a self-review, promotion case, résumé lines or a 1:1 update from it, with every claim traced to its source. The rules for what may leave the brain move into one section that courier and brag both follow. The skill arrives in every brain and stays off until the owner starts a brag doc.
+
+**Why:** the guide teaches "Log this" and "Draft my self-review from what I've logged", but nothing gave a logged win a home. In one real brain, five wins in a month each landed on the page about that piece of work, and none reached the brain's own wins list, so a self-review would have been written from memory. Courier's rules also kept every page about the owner in the brain, which leaves no way to write about the owner's own work.
+
+**Apply:**
+
+1. **Rules file.** Show each change and apply it on the owner's yes. The sharing changes alter what may leave the brain, so say that plainly when you show them (rules file, *Template updates*, **Trust**).
+   - In the directory diagram, change the `skills/` line to the template's (it adds `brag`). Under `outputs/`, add the template's `brag/` line after `shared/`.
+   - In "Skills live in this folder", replace the paragraph that starts "The brain's procedures are plain instructions" with the template's, which adds `brag` and says when it is off.
+   - In "Core workflows", replace the bullet that starts "**Courier**" with the template's, and add the template's bullet that starts "**Brag**" after the bullet that starts "**Backup**".
+   - Add the template's section "Brag doc" after "Core workflows", before "Index format", with the owner's name filled in.
+   - Add the template's section "Sharing outside the brain" before "Confidentiality", or before "Writing" if the rules file has no Confidentiality section. If the brain has no `personal` domain and keeps no brag doc, leave out its bullet that starts "**Pages about".
+   - If the rules file has a Confidentiality section, replace its first paragraph, its two bullets ("**People pages hold" and "**Pages about"), and the sentence that starts "Nothing leaves this folder" with the template's two paragraphs. Where the owner changed these, show all three versions as the rules file's *Template updates* step 4 says.
+   - In "Log format", add `brag` to the list of actions. If the rules file has a Git section, add `brag: <description>` to the commit messages.
+2. **Vault Map.** If the page-type table has a Personal row, add the template's "Brag doc" row after it, with the owner's name filled in. If the brain has no `personal` domain, skip this. The brag skill adds the row if the owner starts a brag doc.
+3. **Page template.** Copy the template's `templates/Template — Brag Doc.md` to the brain's `templates/`, with the owner's name filled in where it says `{{OWNER_FIRST}}`. If the brain has no `personal` domain, put it in `outputs/_setup/unused-templates/` instead, where the brag skill looks for it.
+4. **The output folder.** Create `outputs/brag/` with an empty `.gitkeep` in it.
+5. **Skills,** with the brain's name filled in where it says `{{BRAIN_NAME}}`:
+   - **brag (new):** copy the template's `skills/brag/SKILL.md`.
+   - **ingest:** add `"log this"` to the trigger lists in the description and in the line that starts "Trigger when". Add the template's step 7, "**Brag doc.**", after step 6, renumber the steps after it, and change "(step 7)" in step 3 to "(step 8)". In the last step, "**Report.**", add the template's sentence that starts "Name any brag doc entry".
+   - **lint:** in step 2, add the template's bullet that starts "**Brag doc.**" before the bullet that starts "**Root docs.**".
+   - **courier:** replace steps 3 and 4 with the template's.
+
+   With `skills: folder`, change the files in `skills/`. With `skills: installed`, write each changed or new skill to `outputs/skill-updates/<name>/SKILL.md`, tell the owner which installed skills to replace and that brag is new, giving each file's full path on this computer, and wait for a yes that they're installed (rules file, *Template updates*).
+6. **Adapters.** In `CLAUDE.md` and `AGENTS.md`, add `"log this"` to the end of the ingest row's list of phrases, and add the template's `brag` row after the `backup` row, with the owner's name filled in. With `skills: installed`, write the row as the other installed skills' rows are written.
+7. **The owner's guides.** If the brain has `GUIDE.md`, replace the paragraph and example that start "**Keep a record of your own work.**" with the template's, which start "**Keep a brag doc.**", and in the cheat sheet, add the row "Start a brag doc" before the row "Prepare a review", and replace the "Prepare a review" row with the template's. If the brain's README has an "Everyday use" table, offer to add the "log this" and "prep my review" rows from the brain README in the template's `SETUP.md`, once the owner keeps a brag doc. Change the README only on a yes.
+8. **Offer a brag doc.** Tell the owner in a sentence what a brag doc is, and ask whether they want one. If the brain already keeps a record of their work (a wins list, a career page, a self-review), name it: theirs stays as it is, and the brag doc can start from it. On a yes, follow the brag skill's *Start a brag doc* section. On a no, the skill stays off until they say "start a brag doc".
+9. Set `template_version` to `0.4.0`.
+
+The `SETUP.md` and `MIGRATE.md` changes (a brag doc question in setup and migration, and starting one at the end) apply only to setting up or moving a brain, so nothing to apply here.
+
+---
+
 ## [0.3.1] 2026-12-10
 
 Four fixes to backups, found in the first real brain to back up with the skill. Earlier backup zips made by hand get named before they ride along in every new backup. When the folder refuses deletes, the AI asks for permission before setting the local zip aside, and says how much is waiting to be deleted. Leftover files from connected folders stay out of backups. Empty folders in a zip carry the backup's date instead of 1980.

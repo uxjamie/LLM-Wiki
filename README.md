@@ -66,6 +66,7 @@ You talk to your AI in plain words. These phrases work, and so do your own versi
 | "lint" or "health check" | The AI checks the brain for broken links, outdated facts, and gaps, points out pages that should be connected, then suggests fixes and waits for your yes. Every couple of weeks is plenty. Setup can schedule it to run on its own; you still approve every fix. |
 | "share this" | The AI makes a clean copy of a page for someone who doesn't have your brain, with private details removed. |
 | "back up" | The AI copies your brain somewhere off your computer and checks the copy is complete before it says it's done. Setup asks where copies go. Every week, or after a big change, is a good habit. |
+| "log this", "prep my review" | If you keep a brag doc, a running record of your work and what came of it, "log this" adds to it. The AI also adds wins it spots in what you file, marked for you to check. "Prep my review" drafts a self-review from it, with a source for every claim. Setup asks whether you want one. |
 | "check for template updates" | The AI looks here for improvements to this template and offers to add them to your brain. It backs up what it will touch first, asks about anything you've changed yourself, and remembers what you turn down. |
 
 ## What's in the folder
@@ -75,8 +76,8 @@ You talk to your AI in plain words. These phrases work, and so do your own versi
 | `raw/` | Your originals: the files and notes you add. The AI reads them and never changes them. |
 | `wiki/` | The pages the AI writes, plus a few it keeps for itself (more below). |
 | `outputs/` | Finished things the AI makes for you, like a report or a shareable copy of a page. |
-| `skills/` | Step-by-step instructions the AI follows for adding items, health checks, sharing, and backups. |
-| `templates/` | Starting shapes for common pages: a person, a meeting, a project, an idea, a summary of an article. |
+| `skills/` | Step-by-step instructions the AI follows for adding items, health checks, sharing, backups, and drafting reviews from your brag doc. |
+| `templates/` | Starting shapes for common pages: a person, a meeting, a project, an idea, a summary of an article, a brag doc. |
 | `BRAIN.md` | The rules for your brain. Setup renames it after your brain, for example `ATLAS.md`. |
 | `CLAUDE.md`, `AGENTS.md` | Short notes AI tools read when they start. They point to the rules and list when to use each skill. `CLAUDE.md` is for Claude, `AGENTS.md` for other tools. |
 | `SETUP.md` | The setup interview for a new brain. Filed away once setup is done. |
@@ -118,10 +119,11 @@ These parts of the template are his idea, used as he describes them:
 | Page templates | New | Starting shapes for common pages (a person, a meeting, a project, an idea, a summary of an article), so similar pages look alike and nothing important gets left out. |
 | A map of the brain | New | A guide to how the brain is organized and where each new page goes: one naming pattern for every kind of page, and groups that sort pages by what kind they are. |
 | Page details | Expanded | Karpathy's idea file suggests the AI could add details like tags and dates to the top of each page. Here every page carries the same set of details, each with a defined meaning: what kind of page it is, how finished it is, who it can be shared with, the people and project it involves, and how many sources back it. |
-| Step-by-step skills | Expanded | Karpathy's idea file describes the three everyday jobs. Here each one is written out as instructions the AI follows the same way every time, plus two more jobs: making a clean, shareable copy of a page for someone else, and backing up the brain. |
+| Step-by-step skills | Expanded | Karpathy's idea file describes the three everyday jobs. Here each one is written out as instructions the AI follows the same way every time, plus three more jobs: making a clean, shareable copy of a page for someone else, backing up the brain, and drafting a self-review from your brag doc. |
 | Stronger trust | Expanded | Karpathy's idea file asks for answers with citations and for health checks to spot contradictions. Here every number, quote, and claim about other people records where it came from and how sure the brain is, and when two sources disagree, both sides are kept and flagged for you. |
 | Decisions remembered | New | A running list of your decisions and open work, so a choice you made last week still holds and nothing gets dropped between sessions. |
 | Built-in checker | New | A small script that checks the whole brain for broken links, missing page details, missing index entries, and inconsistent names. It reports and never changes anything on its own. |
+| Brag doc | New | An optional record of your own work and what came of it, filled in as you add things to the brain. At review time the AI drafts your self-review from it, every claim traced to its source. |
 | Checked backups | New | Say "back up" and the AI copies your brain off your computer, then checks the copy holds every file. Setup asks where copies go. |
 | Template updates | New | Say "check for template updates" and the AI offers improvements made to this template since you set up. |
 
@@ -133,6 +135,7 @@ Some of the problems behind these additions:
 - Decisions made in one session were forgotten by the next.
 - Pages were tagged with the brain's own subject, which sorted nothing.
 - A brain lived in one folder on one laptop, with no copy anywhere else.
+- Wins landed on whatever page they fit, and nothing gathered them, so a self-review was written from memory.
 
 ## Viewing in Obsidian
 
@@ -150,6 +153,7 @@ You can edit pages in Obsidian yourself. Mention it to your AI next time, so it 
 - **Source:** anything you add for the brain to learn from.
 - **Ingest:** add a source, and have the AI file it into pages.
 - **Lint:** a health check of the whole brain.
+- **Brag doc:** a page that records what you did and what came of it, one per year or review cycle.
 
 ## Questions
 

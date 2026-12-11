@@ -1,6 +1,6 @@
 ---
 name: brag
-description: Write about the owner's own work from the {{BRAIN_NAME}} brain's brag doc. Applies only when working inside the {{BRAIN_NAME}} folder, an LLM Wiki brain. Use on "prep my review", "draft my self-review", "write my promotion case", "update my résumé", "what did I do this quarter", "write my 1:1 update", "brag doc", "start a brag doc", or any request to show what the owner did and what came of it. Drafts from the brag doc, traces every claim to its source, lists wins that never reached it, and reports gaps. Writes to outputs/brag/ and never changes raw/.
+description: Write about the owner's own work from the {{BRAIN_NAME}} brain's brag doc. Applies only when working inside the {{BRAIN_NAME}} folder, an LLM Wiki brain. Use on "prep my review", "draft my self-review", "write my promotion case", "update my résumé", "what did I do this quarter", "write my 1:1 update", "brag doc", "start a brag doc", "where do I stand against the next level", "what's missing for promotion", or any request to show what the owner did and what came of it. Drafts from the brag doc, traces every claim to its source, lists wins that never reached it, reports gaps, and checks the brain against another level. Writes to outputs/brag/ and never changes raw/.
 ---
 
 # Brag
@@ -36,6 +36,20 @@ From here on, ingest and lint add to it as the rules file says.
    - Write in the owner's voice. If the owner has a working-style page, follow it. Be specific: name the thing, the result, the number. Never inflate.
 6. **Gaps.** In the report, not the draft, list what's thin: goals or ladder areas with no evidence this period, entries still at `outcome pending`, claims whose source is missing or weak.
 7. **Report and log.** One short summary: where the draft is, the tier, what was left out under the sharing rules, entries added or fixed on the owner's yes, and the gaps. Log it as `brag`. If the brain uses git, end the log entry with `Not committed, awaiting the owner's trigger.`
+
+## Level check
+
+When the owner asks how they measure up against another level ("where do I stand against senior", "what's missing for promotion"):
+
+1. **The levels.** Find the career ladder, rubric, or job descriptions in the brain for their current level and the one they name, the next one up by default. If there are none, say a level check needs them and offer to ingest them. Stop there.
+2. **The bar.** List each area the target level expects, in the source's own terms, citing the page.
+3. **The evidence.** For each area, search the whole brain: every brag doc, feedback received, a career or history page, and pages where the owner's part is shown. Sort each area as *shown*, *partly shown*, or *no evidence yet*, naming the pages behind it. Whether evidence meets the bar is a judgment: label it Likely and give the reasoning.
+4. **Next moves.** For each gap, one or two kinds of work that would show it, taken from the ladder's own wording and marked as suggestions.
+5. **Write it** to `outputs/brag/level-check-<level>-YYYY-MM-DD.md`. It's for the owner. It goes out only if they ask, and then under *Sharing outside the brain*.
+6. **Offer goals.** Offer to add the gaps the owner picks to the brag doc's *Goals*, so each health check tracks them. Add them only on a yes.
+7. **Report and log** it as `brag`.
+
+Give no verdict on readiness. Show the evidence area by area. The owner and their manager decide.
 
 ## Reminders
 

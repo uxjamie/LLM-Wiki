@@ -117,7 +117,7 @@ You talk to the brain in plain words. A few habits make the most difference.
 
 > "What's open? Which of these can I close?"
 
-**Keep a brag doc.** A brag doc is a running record of your own work and what came of it. Say yes in setup, or "start a brag doc" any time. When something lands, say "log this". The AI also adds wins it spots in what you file and marks them for you to check, and each health check lists the ones it missed. At review time, it drafts your self-review from the record, with a source for every claim, and tells you what's thin.
+**Keep a brag doc.** A brag doc is a running record of your own work and what came of it. Say yes in setup, or "start a brag doc" any time. When something lands, say "log this". The AI also adds wins it spots in what you file and marks them for you to check, and each health check lists the ones it missed. At review time, it drafts your self-review from the record, with a source for every claim, and tells you what's thin. If you add a career ladder or job descriptions for your level and the next, it can also show where you stand against the next level, using everything in the brain.
 
 > "Log this: I ran the planning workshop and we cut the backlog by a third." Later: "Prep my review for this year. It's for my manager."
 
@@ -160,6 +160,7 @@ Copy these and fill in your own details.
 | Log your work | "Log this: [what you did and what came of it]." |
 | Start a brag doc | "Start a brag doc." |
 | Prepare a review | "Prep my review for [period]. It's for [who reads it]." |
+| See where you stand | "How do I measure up against [level]? What's missing?" |
 | Share a page | "Make [page] shareable for [who will read it]." |
 | Keep a copy safe | "Back up the brain." |
 | Check its health | "Run a lint." |

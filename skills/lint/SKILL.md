@@ -26,6 +26,7 @@ Confirm you are inside the {{BRAIN_NAME}} brain: the folder's root holds the rul
      - entries still marked `*Added by the AI, not yet checked.*`, for the owner to confirm or remove
      - entries at `outcome pending` whose source page now shows the result, with the update to make
      - goals with no progress this period
+     - ladder areas with no entry this period, if the brain holds a career ladder, rubric, or job descriptions
      - wins on pages changed since the last lint that never reached the brag doc, each with its page, judged by the rules file's list of strong signals and what is not a win
      - no new entry in the last four weeks, in one line
      - the period has ended and no page for the next one exists
